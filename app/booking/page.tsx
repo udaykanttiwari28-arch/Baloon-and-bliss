@@ -4,6 +4,13 @@ import { getProductBySlug } from '../../src/catalogue/catalogue';
 import BookingForm from './booking-form';
 import SiteNav from '../../src/components/site-nav';
 import SiteFooter from '../../src/components/site-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Enquire & Book | Balloons & Bliss SG',
+  description: "Tell us your date, venue and theme and we'll confirm availability and send your balloon decoration quote.",
+  alternates: { canonical: '/booking' },
+};
 
 export default async function BookingPage({
   searchParams,

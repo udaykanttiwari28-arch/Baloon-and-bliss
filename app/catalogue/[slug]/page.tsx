@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { exampleCatalogue } from '../../../src/catalogue/fixtures';
 import { getCatalogueProductBySlug } from '../../../src/catalogue/storage';
@@ -9,6 +10,17 @@ export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return exampleCatalogue.map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getCatalogueProductBySlug(slug);
+  if (!product) return { title: 'Package not found | Balloons & Bliss SG' };
+  return {
+    title: `${product.name} | Balloons & Bliss SG`,
+    description: `${product.description} From S$${(product.basePrice.amountMinor / 100).toFixed(0)}, with setup and delivery across Singapore.`,
+    alternates: { canonical: `/catalogue/${product.slug}` },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {

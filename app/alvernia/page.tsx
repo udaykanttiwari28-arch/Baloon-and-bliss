@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import AlverniaForm from './alvernia-form';
 
 export const metadata: Metadata = {
-  title: 'Alvernia Ladies Card | Balloons & Bliss',
+  title: 'Alvernia Ladies Card | Balloons & Bliss SG',
   description: 'Exclusive Balloons & Bliss celebration benefits for Alvernia Ladies Card members.',
   robots: { index: false, follow: false },
 };
@@ -43,6 +43,6 @@ export default function AlverniaPage() {
 
     <section className="alvernia-section alvernia-guide" id="guide"><div className="alvernia-guide-copy"><p className="alvernia-kicker">A little gift for you</p><h2>Planning a<br /><i>Celebration?</i></h2><p>Get our FREE Celebration Guide and make planning your little one&apos;s special day easier.</p><ul><li>Celebration planning checklist</li><li>Theme and décor ideas</li><li>Suggested celebration timeline</li><li>Cake, activity and photo area tips</li><li>Budget planning tips</li></ul></div><AlverniaForm /></section>
 
-    <footer className="alvernia-footer"><div className="alvernia-brand"><img src="/logo.png" alt="" /><span>Balloons <em>&amp;</em> Bliss</span></div><p>Beautiful celebrations, thoughtfully styled in Singapore.</p></footer>
+    <footer className="alvernia-footer"><div className="alvernia-brand"><img src="/logo.png" alt="" /><span>Balloons <em>&amp;</em> Bliss</span></div><p>Beautiful celebrations, thoughtfully styled in Singapore.</p><p className="alvernia-footer-links"><a href="https://wa.me/6583937938?text=Hi%20Balloons%20%26%20Bliss!%20I'm%20an%20Alvernia%20Ladies%20Card%20member." target="_blank" rel="noreferrer">WhatsApp +65 8393 7938</a> · <a href="mailto:celebrate@balloonsandblisssg.com">celebrate@balloonsandblisssg.com</a> · <a href="/catalogue">Our packages</a> · <a href="/privacy">Privacy Policy</a></p></footer>
   </main>;
 }
