@@ -172,7 +172,7 @@ An organic garland with a personalised backdrop can be adapted to many venues an
 
 Balloons & Bliss SG creates customised balloon decorations for birthdays, gender reveals, baby showers, corporate events and other celebrations across Singapore.
 
-[Discuss your celebration on WhatsApp](https://wa.me/6585876835?text=Hi%20Balloons%20%26%20Bliss!%20I'd%20like%20help%20with%20balloon%20decorations.)
+[Discuss your celebration on WhatsApp](https://wa.me/6583937938?text=Hi%20Balloons%20%26%20Bliss!%20I'd%20like%20help%20with%20balloon%20decorations.)
 
 # Related Articles
 

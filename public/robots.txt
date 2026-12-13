@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /api/
+Disallow: /alvernia
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /api/
+Disallow: /alvernia
+
+Sitemap: https://www.balloonsandblisssg.com/sitemap.xml

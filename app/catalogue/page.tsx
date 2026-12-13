@@ -3,6 +3,13 @@ import { listActiveProducts } from '../../src/catalogue/catalogue';
 import { getCatalogueProducts } from '../../src/catalogue/storage';
 import SiteNav from '../../src/components/site-nav';
 import SiteFooter from '../../src/components/site-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Decoration Packages | Balloons & Bliss SG',
+  description: "Classic, Signature and Premium balloon decoration packages from S$398, with custom colours, themes, setup and delivery across Singapore.",
+  alternates: { canonical: '/catalogue' },
+};
 
 export const dynamic = 'force-dynamic';
 

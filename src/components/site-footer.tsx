@@ -19,6 +19,8 @@ export default function SiteFooter() {
           <Link href="/original-home.html#services">Services</Link>
           <Link href="/original-home.html#reviews">Why Us</Link>
           <Link href="/booking">Enquire</Link>
+          <Link href="/blog.html">Blog</Link>
+          <Link href="/privacy">Privacy Policy</Link>
         </div>
         <div className="footer-links">
           <h2>Contact</h2>

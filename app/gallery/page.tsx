@@ -3,6 +3,13 @@ import { getCatalogueProducts } from '../../src/catalogue/storage';
 import { listActiveProducts } from '../../src/catalogue/catalogue';
 import SiteNav from '../../src/components/site-nav';
 import SiteFooter from '../../src/components/site-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Gallery | Balloons & Bliss SG',
+  description: "Balloon decoration and event styling setups by Balloons & Bliss for celebrations across Singapore.",
+  alternates: { canonical: '/gallery' },
+};
 
 export const dynamic = 'force-dynamic';
 
