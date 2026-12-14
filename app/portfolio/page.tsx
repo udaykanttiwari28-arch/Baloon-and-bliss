@@ -24,7 +24,7 @@ export default async function PortfolioPage() {
       <header className="page-header portfolio-header">
         <p className="eyebrow">Our portfolio</p>
         <h1>Celebrations we&apos;ve crafted</h1>
-        <p className="lede">{images.length > 0 ? `All ${images.length} setups we've styled for families and companies across Singapore. Tap any photo to see it in full.` : 'Our latest setups are on their way.'}</p>
+        <p className="lede">{images.length > 0 ? "Setups we've styled for families and companies across Singapore. Tap any photo to see it in full." : 'Our latest setups are on their way.'}</p>
       </header>
       {images.length > 0 && <PortfolioGrid images={images} />}
       <section className="closing-note"><p className="eyebrow">Love what you see?</p><h2>Let&apos;s style your celebration next.</h2><Link className="button" href="/booking">Start a booking enquiry →</Link></section>
