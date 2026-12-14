@@ -335,7 +335,7 @@
     overflow: hidden;
     border-radius: 20px;
     position: relative;
-    cursor: pointer;
+    cursor: zoom-in;
     background: #f0e6f0;
     break-inside: avoid;
     margin-bottom: 16px;
@@ -1268,6 +1268,8 @@
 function buildGallery(images) {
   var grid = document.getElementById('galleryGrid');
   var track = document.getElementById('carouselTrack');
+  if (grid) grid.innerHTML = '';
+  if (track) track.innerHTML = '';
   images.forEach(function(src, i) {
     var alt = 'Balloons and Bliss event decoration ' + (i + 1);
     if (grid) {
@@ -1286,7 +1288,9 @@ function buildGallery(images) {
   });
 }
 
-// Portfolio shows past events only, not package/product images
+// Portfolio shows past events only, not package/product images.
+// The live list comes from Supabase (product-images/portfolio/ via /api/portfolio);
+// this Cloudinary list is only the instant fallback.
 var GALLERY_IMAGES = [
   'https://res.cloudinary.com/da18y0i7k/image/upload/v1785050121/WhatsApp_Image_2026-07-26_at_3.07.37_PM_dnuuj7.jpg',
   'https://res.cloudinary.com/da18y0i7k/image/upload/v1785050121/WhatsApp_Image_2026-07-26_at_3.07.37_PM_2_gzxmge.jpg',
@@ -1314,6 +1318,20 @@ var GALLERY_IMAGES = [
   'https://res.cloudinary.com/da18y0i7k/image/upload/v1783163761/photo_3_jbw4zs.jpg',
   'https://res.cloudinary.com/da18y0i7k/image/upload/v1783163761/photo_4_cwtr3e.jpg'
 ];
+// Homepage shows only this many photos
+var GALLERY_LIMIT = 10;
+// Photos to show, in order (file names in Supabase portfolio/): the latest big setups,
+// newest first (Nov-Dec 2026). Edit this list to change the homepage photos.
+var GALLERY_FEATURED = ['celebration-44.jpg','celebration-10.jpg','celebration-24.jpg','celebration-23.jpg',
+  'celebration-19.jpg','celebration-18.jpg','celebration-17.jpg','celebration-16.jpg','celebration-15.jpg',
+  'celebration-13.jpg'];
+function pickGallery(urls) {
+  var name = function(u) { return u.split('/').pop(); };
+  var featured = GALLERY_FEATURED.map(function(n) { return urls.find(function(u) { return name(u) === n; }); }).filter(Boolean);
+  var rest = urls.filter(function(u) { return featured.indexOf(u) === -1; });
+  return featured.concat(rest).slice(0, GALLERY_LIMIT);
+}
+GALLERY_IMAGES = GALLERY_IMAGES.slice(0, GALLERY_LIMIT);
 buildGallery(GALLERY_IMAGES);
 
 // ── Generate floating bubbles
@@ -1356,30 +1374,34 @@ window.addEventListener('scroll', () => {
   const dotsContainer = document.getElementById('carouselDots');
   if (!carousel || !track) return;
 
-  const slides = track.querySelectorAll('.carousel-slide');
+  let slides = [];
   let current = 0;
   let startX = 0;
   let isDragging = false;
+  const viewport = document.getElementById('carouselViewport');
 
-  // Build dots
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
-    dot.addEventListener('click', () => goTo(i));
-    dotsContainer.appendChild(dot);
-  });
+  // (Re)build dots and image listeners from the slides now in the track
+  function setup() {
+    slides = track.querySelectorAll('.carousel-slide');
+    dotsContainer.innerHTML = '';
+    slides.forEach((s, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+      const img = s.querySelector('img');
+      if (img) img.addEventListener('load', () => { if (i === current) fitHeight(); });
+    });
+    goTo(0);
+  }
+  window.resetGalleryCarousel = setup;
 
   // Size the frame to the photo on screen so each one shows in full
-  const viewport = document.getElementById('carouselViewport');
   function fitHeight() {
     const slide = slides[current];
     if (viewport && slide && slide.offsetHeight) viewport.style.height = slide.offsetHeight + 'px';
   }
-  slides.forEach((s, i) => {
-    const img = s.querySelector('img');
-    if (img) img.addEventListener('load', () => { if (i === current) fitHeight(); });
-  });
   window.addEventListener('resize', fitHeight);
 
   function goTo(index) {
@@ -1393,7 +1415,7 @@ window.addEventListener('scroll', () => {
     });
   }
 
-  goTo(0);
+  setup();
 
   // Touch events
   carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDragging = true; }, {passive: true});
@@ -1438,7 +1460,7 @@ window.addEventListener('scroll', () => {
 
 // ── LIGHTBOX
 document.addEventListener('DOMContentLoaded', function() {
-  var images = GALLERY_IMAGES.map(function(src, i) { return { src: src, alt: 'Balloons and Bliss photo ' + (i+1) }; });
+  var images = [];
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightboxImg');
   var lbClose = document.getElementById('lightboxClose');
@@ -1452,13 +1474,19 @@ document.addEventListener('DOMContentLoaded', function() {
   var dragStartX = 0;
   var dragging = false;
 
-  // Build dots
-  images.forEach(function(_, i) {
-    var d = document.createElement('button');
-    d.className = 'lightbox-dot';
-    d.addEventListener('click', function(e) { e.stopPropagation(); goTo(i); });
-    lbDots.appendChild(d);
-  });
+  // (Re)build the photo list and dots
+  function setImages(list) {
+    images = list.map(function(src, i) { return { src: src, alt: 'Balloons and Bliss photo ' + (i+1) }; });
+    lbDots.innerHTML = '';
+    images.forEach(function(_, i) {
+      var d = document.createElement('button');
+      d.className = 'lightbox-dot';
+      d.addEventListener('click', function(e) { e.stopPropagation(); goTo(i); });
+      lbDots.appendChild(d);
+    });
+  }
+  setImages(GALLERY_IMAGES);
+  window.resetGalleryLightbox = setImages;
 
   function openLB(idx) {
     current = idx;
@@ -1486,10 +1514,13 @@ document.addEventListener('DOMContentLoaded', function() {
     dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
   }
 
-  // Gallery items click
-  document.querySelectorAll('.gallery-item').forEach(function(item, i) {
-    item.style.cursor = 'zoom-in';
-    item.addEventListener('click', function(e) { e.preventDefault(); openLB(i); });
+  // Gallery items click (delegated, so it still works after the grid is rebuilt)
+  var grid = document.getElementById('galleryGrid');
+  if (grid) grid.addEventListener('click', function(e) {
+    var item = e.target.closest('.gallery-item');
+    if (!item) return;
+    e.preventDefault();
+    openLB(Array.prototype.indexOf.call(grid.children, item));
   });
 
   // Buttons
@@ -1526,6 +1557,20 @@ document.addEventListener('DOMContentLoaded', function() {
   lb.addEventListener('mouseleave', function() { dragging = false; });
 });
 
+
+// ── Portfolio photos from Supabase (falls back to GALLERY_IMAGES above)
+document.addEventListener('DOMContentLoaded', function() {
+  fetch('/api/portfolio')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (!d || !Array.isArray(d.images) || !d.images.length) return;
+      GALLERY_IMAGES = pickGallery(d.images);
+      buildGallery(GALLERY_IMAGES);
+      if (window.resetGalleryCarousel) window.resetGalleryCarousel();
+      if (window.resetGalleryLightbox) window.resetGalleryLightbox(GALLERY_IMAGES);
+    })
+    .catch(function() { /* keep the fallback photos */ });
+});
 </script>
 
 <!-- LIGHTBOX -->
