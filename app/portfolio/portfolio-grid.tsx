@@ -30,7 +30,7 @@ export default function PortfolioGrid({ images }: { images: PortfolioImage[] }) 
       <button type="button" className="lb-nav lb-prev" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="Previous photo">‹</button>
       <figure onClick={(e) => e.stopPropagation()}>
         <img src={images[open].url} alt={alt(images[open], open)} />
-        <figcaption>{images[open].label || 'Balloons & Bliss'} · {open + 1} / {images.length}</figcaption>
+        {images[open].label && <figcaption>{images[open].label}</figcaption>}
       </figure>
       <button type="button" className="lb-nav lb-next" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next photo">›</button>
     </div>}
