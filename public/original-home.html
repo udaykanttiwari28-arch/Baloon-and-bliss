@@ -1318,6 +1318,18 @@ var GALLERY_IMAGES = [
   'https://res.cloudinary.com/da18y0i7k/image/upload/v1783163761/photo_3_jbw4zs.jpg',
   'https://res.cloudinary.com/da18y0i7k/image/upload/v1783163761/photo_4_cwtr3e.jpg'
 ];
+// Homepage shows only this many photos
+var GALLERY_LIMIT = 10;
+// Photos to show first (file names in Supabase portfolio/); the rest fill any gap
+var GALLERY_FEATURED = ['frozen.jpg','dinosaur.jpg','gender-reveal.jpg','mickey-mouse.jpg','lego.jpg',
+  'underwater.jpg','baby-boss.jpg','toy-story.jpg','butterfly.jpg','corporate-apsn-awards-1.jpg'];
+function pickGallery(urls) {
+  var name = function(u) { return u.split('/').pop(); };
+  var featured = GALLERY_FEATURED.map(function(n) { return urls.find(function(u) { return name(u) === n; }); }).filter(Boolean);
+  var rest = urls.filter(function(u) { return featured.indexOf(u) === -1; });
+  return featured.concat(rest).slice(0, GALLERY_LIMIT);
+}
+GALLERY_IMAGES = GALLERY_IMAGES.slice(0, GALLERY_LIMIT);
 buildGallery(GALLERY_IMAGES);
 
 // ── Generate floating bubbles
@@ -1550,7 +1562,7 @@ document.addEventListener('DOMContentLoaded', function() {
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(d) {
       if (!d || !Array.isArray(d.images) || !d.images.length) return;
-      GALLERY_IMAGES = d.images;
+      GALLERY_IMAGES = pickGallery(d.images);
       buildGallery(GALLERY_IMAGES);
       if (window.resetGalleryCarousel) window.resetGalleryCarousel();
       if (window.resetGalleryLightbox) window.resetGalleryLightbox(GALLERY_IMAGES);
