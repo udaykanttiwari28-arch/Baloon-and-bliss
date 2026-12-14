@@ -1320,9 +1320,11 @@ var GALLERY_IMAGES = [
 ];
 // Homepage shows only this many photos
 var GALLERY_LIMIT = 10;
-// Photos to show first (file names in Supabase portfolio/); the rest fill any gap
-var GALLERY_FEATURED = ['frozen.jpg','dinosaur.jpg','gender-reveal.jpg','mickey-mouse.jpg','lego.jpg',
-  'underwater.jpg','baby-boss.jpg','toy-story.jpg','butterfly.jpg','corporate-apsn-awards-1.jpg'];
+// Photos to show, in order (file names in Supabase portfolio/): the latest big setups,
+// newest first (Nov-Dec 2026). Edit this list to change the homepage photos.
+var GALLERY_FEATURED = ['celebration-44.jpg','celebration-10.jpg','celebration-24.jpg','celebration-23.jpg',
+  'celebration-19.jpg','celebration-18.jpg','celebration-17.jpg','celebration-16.jpg','celebration-15.jpg',
+  'celebration-13.jpg'];
 function pickGallery(urls) {
   var name = function(u) { return u.split('/').pop(); };
   var featured = GALLERY_FEATURED.map(function(n) { return urls.find(function(u) { return name(u) === n; }); }).filter(Boolean);
