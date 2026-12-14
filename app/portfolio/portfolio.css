@@ -1,0 +1,19 @@
+.portfolio-header { margin-left: auto; margin-right: auto; text-align: center; }
+.portfolio-header .lede { margin-left: auto; margin-right: auto; }
+.portfolio-grid { columns: 4 240px; column-gap: 14px; }
+.portfolio-item { position: relative; display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #f6eef1; cursor: zoom-in; break-inside: avoid; box-shadow: 0 8px 22px rgba(36,21,28,.07); }
+.portfolio-item img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+.portfolio-item:hover img { transform: scale(1.04); }
+.portfolio-item:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.portfolio-label { position: absolute; left: 10px; bottom: 10px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--ink); font-size: .78rem; font-weight: 700; }
+.portfolio-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(20,10,16,.92); }
+.portfolio-lightbox figure { margin: 0; max-width: min(1100px, 100%); text-align: center; }
+.portfolio-lightbox img { max-width: 100%; max-height: 82vh; border-radius: 12px; object-fit: contain; }
+.portfolio-lightbox figcaption { margin-top: 12px; color: #f3dbe5; font-size: .9rem; }
+.lb-close, .lb-nav { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; font-size: 2rem; line-height: 1; }
+.lb-close { top: 18px; right: 18px; width: 46px; height: 46px; }
+.lb-nav { top: 50%; width: 52px; height: 52px; transform: translateY(-50%); }
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+.lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.28); }
+@media (max-width: 600px) { .portfolio-grid { columns: 2; column-gap: 10px; } .portfolio-item { margin-bottom: 10px; border-radius: 14px; } .portfolio-label { font-size: .68rem; left: 6px; bottom: 6px; } .lb-nav { top: auto; bottom: 18px; transform: none; } }
