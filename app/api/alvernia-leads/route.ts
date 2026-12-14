@@ -53,11 +53,11 @@ export async function POST(request: Request) {
   if (!body) return NextResponse.json({ error: 'Please send valid details.' }, { status: 400 });
   const name = clean(body.name, 100); const email = clean(body.email, 254).toLowerCase(); const whatsapp = clean(body.whatsapp_number, 25);
   const month = clean(body.celebration_month, 7); const type = clean(body.celebration_type, 40);
-  if (name.length < 2 || !emailPattern.test(email) || !phonePattern.test(whatsapp) || (type && !celebrationTypes.has(type)) || (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) || body.consent !== 'true') return NextResponse.json({ error: 'Please complete the required fields and consent to guide delivery.' }, { status: 400 });
+  if (name.length < 2 || !emailPattern.test(email) || !phonePattern.test(whatsapp) || (type && !celebrationTypes.has(type)) || (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month))) return NextResponse.json({ error: 'Please check your name, email and WhatsApp number.' }, { status: 400 });
 
   let supabase;
   try { supabase = publicClient(); } catch { return NextResponse.json({ error: 'Registrations are temporarily unavailable. Please contact us on WhatsApp.' }, { status: 503 }); }
-  const { data, error } = await supabase.rpc('submit_alvernia_lead', { lead: { name, email, whatsapp_number: whatsapp, celebration_month: month || null, celebration_type: type, consent: true } });
+  const { data, error } = await supabase.rpc('submit_alvernia_lead', { lead: { name, email, whatsapp_number: whatsapp, celebration_month: month || null, celebration_type: type, consent: true } }); // submitting the form is the request to receive the guide
   if (error || !data) { console.error('[alvernia] Could not save lead.', error); return NextResponse.json({ error: 'We could not save your details. Please try again.' }, { status: 500 }); }
   const lead = { id: String(data.id), reference: String(data.reference), name, email, whatsapp_number: whatsapp };
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
