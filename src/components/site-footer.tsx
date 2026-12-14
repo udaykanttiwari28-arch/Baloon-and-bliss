@@ -15,7 +15,7 @@ export default function SiteFooter() {
         <div className="footer-links">
           <h2>Quick links</h2>
           <Link href="/original-home.html#packages">Packages</Link>
-          <Link href="/original-home.html#gallery">Gallery</Link>
+          <Link href="/portfolio">Our Work</Link>
           <Link href="/original-home.html#services">Services</Link>
           <Link href="/original-home.html#reviews">Why Us</Link>
           <Link href="/booking">Enquire</Link>

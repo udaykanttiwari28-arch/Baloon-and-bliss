@@ -63,6 +63,7 @@ export default function AlverniaPage() {
         <h1>Little moments,<br /><i>beautifully</i> celebrated.</h1>
         <p className="alv-lede">From welcome-home and 100 days to first birthdays, we design and set up balloon décor that makes your little one&apos;s milestones feel truly special.</p>
         <div className="alv-hero-offer">
+          <img className="alv-card-thumb" src="/alvernia-ladies-card.png" alt="Alvernia Ladies Card" />
           <strong>15% OFF</strong>
           <div><b>All celebration packages</b><span>plus 5 complimentary member extras</span></div>
         </div>
@@ -93,7 +94,7 @@ export default function AlverniaPage() {
           <figcaption><b>{g.occasion}</b><span>{g.theme}</span></figcaption>
         </figure>)}
       </div>
-      <p className="alv-center"><a className="alv-link" href="/original-home.html#gallery">See more of our work</a></p>
+      <p className="alv-center"><a className="alv-btn alv-btn-outline" href="/portfolio">View all our work <span aria-hidden>→</span></a></p>
     </section>
 
     <section className="alv-benefits" id="benefits">
@@ -103,7 +104,10 @@ export default function AlverniaPage() {
           <h2>Exclusive member <i>benefits</i></h2>
         </div>
         <div className="alv-benefit-layout">
+          <div className="alv-benefit-side">
+          <img className="alv-card" src="/alvernia-ladies-card.png" alt="Alvernia Ladies Card by Mount Alvernia Hospital and PIAS" />
           <div className="alv-discount"><span>Member exclusive</span><strong>15%</strong><b>OFF</b><p>Classic, Signature &amp; Premium décor packages</p></div>
+          </div>
           <ul className="alv-benefit-list">
             {benefits.map(([icon, title, copy]) => <li key={title}><span aria-hidden>{icon}</span><div><h3>{title}</h3><p>{copy}</p></div><em>Complimentary</em></li>)}
           </ul>
@@ -135,7 +139,7 @@ export default function AlverniaPage() {
           <h2>How to claim your <i>benefits</i></h2>
         </div>
         <ol className="alv-steps">
-          <li><span>1</span><h3>Message us</h3><p>WhatsApp us your date, venue and theme ideas, and mention your Alvernia Ladies Card.</p></li>
+          <li><span>1</span><h3>Message us</h3><p>WhatsApp us your date, venue and theme ideas, with a photo of your Alvernia Ladies Card.</p></li>
           <li><span>2</span><h3>Get your design</h3><p>We&apos;ll suggest a setup and send your quote with 15% off applied.</p></li>
           <li><span>3</span><h3>Celebrate</h3><p>We set everything up at your venue, so you can enjoy the moment.</p></li>
         </ol>
