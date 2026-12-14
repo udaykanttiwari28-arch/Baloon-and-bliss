@@ -19,10 +19,10 @@ export default function AlverniaForm() {
 
   useEffect(() => {
     track('alvernia_page_view');
-    const cta = document.querySelector('[data-alvernia-guide-cta]');
+    const ctas = document.querySelectorAll('[data-alvernia-guide-cta]');
     const onClick = () => track('alvernia_guide_cta_click');
-    cta?.addEventListener('click', onClick);
-    return () => cta?.removeEventListener('click', onClick);
+    ctas.forEach((cta) => cta.addEventListener('click', onClick));
+    return () => ctas.forEach((cta) => cta.removeEventListener('click', onClick));
   }, []);
 
   function onStart() { if (!started.current) { started.current = true; track('alvernia_form_started'); } }
@@ -31,19 +31,37 @@ export default function AlverniaForm() {
     event.preventDefault(); setState('sending'); setError('');
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
-    data.consent = data.consent === 'on' ? 'true' : 'false';
     try {
       const response = await fetch('/api/alvernia-leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error ?? 'We could not send your guide. Please try again.');
       track('alvernia_lead_submitted');
       if (result.emailStatus === 'sent') track('alvernia_guide_email_sent');
-      if (result.emailStatus !== 'sent') setDeliveryNotice('Your details are saved, but the guide email could not be delivered automatically. Our team will follow up with you.');
+      else setDeliveryNotice("Your details are saved. If the email doesn't arrive, our team will follow up with you.");
       setState('success'); form.reset();
     } catch (submissionError) { setError(submissionError instanceof Error ? submissionError.message : 'We could not send your guide. Please try again.'); setState('error'); }
   }
 
-  if (state === 'success') return <div className="alvernia-success" role="status"><span className="alvernia-success-icon">🎉</span><h3>Your Celebration Guide is on its way!</h3><p>Check your email shortly.</p>{deliveryNotice && <p className="alvernia-delivery-notice">{deliveryNotice}</p>}<p className="alvernia-success-note">Don&apos;t forget — Alvernia Ladies Card members enjoy <b>15% OFF</b> our celebration packages plus complimentary member benefits.</p><a className="alvernia-button" href="/catalogue">Explore Our Packages <span>→</span></a></div>;
+  if (state === 'success') return <div className="alv-success" role="status">
+    <span className="alv-success-icon" aria-hidden>🎉</span>
+    <h3>Your Celebration Guide is on its way!</h3>
+    <p>Check your inbox in a few minutes.</p>
+    {deliveryNotice && <p className="alv-notice">{deliveryNotice}</p>}
+    <p className="alv-success-note">Remember: as an Alvernia Ladies Card member you get <b>15% OFF</b> any package, plus complimentary extras.</p>
+    <a className="alv-btn" href="#packages">See member prices <span aria-hidden>→</span></a>
+  </div>;
 
-  return <form className="alvernia-form" onSubmit={submit} onFocus={onStart}><div className="alvernia-form-heading"><span>🎁</span><div><h3>Get your FREE guide</h3><p>Delivered straight to your email.</p></div></div><label>Full Name<input name="name" autoComplete="name" required maxLength={100} /></label><label>Email Address<input type="email" name="email" autoComplete="email" required maxLength={254} /></label><label>WhatsApp Number<input type="tel" name="whatsapp_number" autoComplete="tel" placeholder="e.g. 9123 4567" required maxLength={25} /></label><div className="alvernia-form-grid"><label>Celebration Month <span className="alv-optional">optional</span><input type="month" name="celebration_month" /></label><label>Celebration Type <span className="alv-optional">optional</span><select name="celebration_type" defaultValue=""><option value="">Choose one</option>{celebrationTypes.map((type) => <option key={type}>{type}</option>)}</select></label></div><label className="alvernia-consent"><input type="checkbox" name="consent" required /> <span>I agree to receive my requested Celebration Guide by email, and understand Balloons &amp; Bliss may contact me about this enquiry. I have read the <a href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</span></label>{state === 'error' && <p className="alvernia-form-error" role="alert">{error}</p>}<button className="alvernia-button" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending your guide…' : 'Get My FREE Guide'} <span>→</span></button><small>We respect your privacy and never share your details.</small></form>;
+  return <form className="alv-form" onSubmit={submit} onFocus={onStart}>
+    <div className="alv-form-heading"><span aria-hidden>🎁</span><div><h3>Send me the guide</h3><p>Free for Alvernia Ladies Card members</p></div></div>
+    <label>Full name<input name="name" autoComplete="name" required maxLength={100} /></label>
+    <label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>
+    <label>WhatsApp number<input type="tel" name="whatsapp_number" autoComplete="tel" placeholder="e.g. 9123 4567" required maxLength={25} /></label>
+    <div className="alv-form-grid">
+      <label>Celebration month <span className="alv-optional">optional</span><input type="month" name="celebration_month" /></label>
+      <label>Celebration type <span className="alv-optional">optional</span><select name="celebration_type" defaultValue=""><option value="">Choose one</option>{celebrationTypes.map((type) => <option key={type}>{type}</option>)}</select></label>
+    </div>
+    {state === 'error' && <p className="alv-form-error" role="alert">{error}</p>}
+    <button className="alv-btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending your guide…' : 'Email me the FREE guide'} <span aria-hidden>→</span></button>
+    <small>We&apos;ll email your guide and may follow up about your celebration.</small>
+  </form>;
 }
